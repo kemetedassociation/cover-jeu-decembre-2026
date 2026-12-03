@@ -249,15 +249,15 @@
     <div class="zone-roue">
       <div class="roue-cadre">
         <div class="pointeur" aria-hidden="true"></div>
-        <svg id="roue" viewBox="-100 -100 200 200" role="img" aria-label="Roulette COVER : 12 cases, 3 bons de 5 %, 1 doudoune à 99,99 €"></svg>
+        <svg id="roue" viewBox="-100 -100 200 200" role="img" aria-label="Roulette COVER : doudoune offerte, bons de 5 % et cases Dommage"></svg>
         <div class="moyeu">COVER</div>
       </div>
     </div>
 
     <section class="panneau">
-      <div class="lot titre">Tentez la doudoune <span>Calvin Klein à 99,99 €</span></div>
-      <div class="sous">Au lieu de 199,99 €. Ou un bon de -5 %. Et le 13 décembre, une doudoune offerte par tirage au sort.</div>
-      <div class="chances"><span class="r">1 chance sur 88 : doudoune à 99,99 €</span><span>4 chances sur 75 : -5 %</span></div>
+      <div class="lot titre">Gagnez une doudoune <span>Calvin Klein</span></div>
+      <div class="sous">Valeur 199,99 €, offerte. Ou un bon de -5 %. Et le 13 décembre, une autre doudoune offerte par tirage au sort.</div>
+      <div class="chances"><span class="r">Doudoune offerte</span><span>Bon de -5 %</span></div>
 
       <div class="saisie">
         <div class="tel-label">Votre numéro de téléphone</div>
@@ -412,7 +412,7 @@
   var NB_CASES = 12;
   // Cases de la roue, dans le sens des aiguilles d'une montre en partant du haut
   var MOINS5 = [0, 4, 8];                          // 3 cases « -5 % »
-  var DOUDOUNE = [6];                              // 1 case « doudoune à 99,99 € »
+  var DOUDOUNE = [6];                              // 1 case « doudoune offerte »
   // Chances réelles (identiques au site) : 1 sur 88 pour la doudoune, 4 sur 75 pour le -5 %.
   // On tire un entier dans [0, 6600) : 75 numéros donnent la doudoune, 352 le -5 %. Les cases ne sont que le dessin.
   var TIRAGE_SUR = 6600, NUM_DOUDOUNE = 75, NUM_MOINS5 = 352;
@@ -423,7 +423,7 @@
   var VALIDITE_JOURS = 7;                          // jour de la partie compris
   var CLE = 'cover_roulette_dec2026_v2';
   var ORIGINE = 'roulette COVER décembre 2026';
-  var RES_MOINS5 = '-5 %', RES_DOUDOUNE = 'doudoune 99,99 €', RES_PERDU = 'perdu';
+  var RES_MOINS5 = '-5 %', RES_DOUDOUNE = 'doudoune offerte', RES_PERDU = 'perdu';
 
   /* ---------- Tirage sans biais ---------- */
   // Rejet des valeurs au-delà du plus grand multiple de n pour que chaque issue ait exactement la même chance.
@@ -544,7 +544,7 @@
       if (r === RES_MOINS5) texteRadial(milieu, 62, 0, '-5 %', 15, '#FFFFFF');
       else if (r === RES_DOUDOUNE) {
         texteRadial(milieu, 61, -5.2, 'DOUDOUNE', 7.6, '#FFFFFF');
-        texteRadial(milieu, 61, 5.2, '99,99 €', 9, '#FF4D63');
+        texteRadial(milieu, 61, 5.2, 'OFFERTE', 8, '#FF4D63');
       } else texteRadial(milieu, 60, 0, 'DOMMAGE', 8.4, '#111111');
     }
   }
@@ -765,8 +765,8 @@
     document.getElementById('res-numero').innerHTML = 'Joueur n° <b>' + participant.numero + '</b>';
     if (p.resultat === RES_DOUDOUNE) {
       document.getElementById('res-titre').textContent = 'Énorme !';
-      document.getElementById('res-texte').textContent = 'Vous gagnez la doudoune Calvin Klein à 99,99 € au lieu de 199,99 €.';
-      document.getElementById('res-bon-titre').textContent = 'Votre bon doudoune à 99,99 €';
+      document.getElementById('res-texte').textContent = 'Vous gagnez une doudoune Calvin Klein offerte, d\'une valeur de 199,99 €.';
+      document.getElementById('res-bon-titre').textContent = 'Votre bon doudoune offerte';
     } else if (p.resultat === RES_MOINS5) {
       document.getElementById('res-titre').textContent = 'Gagné !';
       document.getElementById('res-texte').textContent = 'Vous remportez un bon de 5 % de réduction.';
@@ -936,7 +936,7 @@
       [nbParticipants, 'Joueurs'],
       [parties.length, 'Parties'],
       [moins5, 'Bons -5 %'],
-      [doud, 'Doudounes à 99,99 €'],
+      [doud, 'Doudounes offertes'],
       [defis, 'Inscrits au tirage'],
       [contacts, 'Contacts avec accord']
     ];
@@ -946,7 +946,7 @@
     document.getElementById('v-btn-tirage').disabled = !!etat.tirage && !modeTest;
     var lignes = parties.slice().reverse().map(function (p) {
       var part = etat.participants[p.tel] || {};
-      var res = p.resultat === RES_PERDU ? 'Perdu' : '<b style="color:var(--rouge)">' + (p.resultat === RES_DOUDOUNE ? 'Doudoune 99,99 €' : '-5 %') + '</b>';
+      var res = p.resultat === RES_PERDU ? 'Perdu' : '<b style="color:var(--rouge)">' + (p.resultat === RES_DOUDOUNE ? 'Doudoune offerte' : '-5 %') + '</b>';
       return '<tr><td>' + p.n + '</td><td>' + p.date + '</td><td>' + p.heure + '</td><td>' + p.numero + '</td><td>' + telMasque(p.tel) +
         '</td><td>' + p.tour + '</td><td>' + res + '</td><td>' + echap(p.bon) + '</td><td>' + (part.defi ? 'Inscrit' : '') + '</td></tr>';
     });

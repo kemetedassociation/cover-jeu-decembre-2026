@@ -52,7 +52,7 @@
 <body>
 <div class="outils">
   <b>Bons de la roulette</b>
-  <label>Type <select id="type"><option value="B">-5 % (B-001…)</option><option value="D">Doudoune 99,99 € (D-001…)</option></select></label>
+  <label>Type <select id="type"><option value="B">-5 % (B-001…)</option><option value="D">Doudoune offerte (D-001…)</option></select></label>
   <label>De n° <input id="de" type="number" min="1" max="999" value="1"></label>
   <label>à <input id="a" type="number" min="1" max="999" value="40"></label>
   <button id="generer">Mettre à jour</button>
@@ -94,9 +94,9 @@
       var b = modele.content.cloneNode(true);
       if (type === 'D') b.querySelector('.bon').classList.add('d');
       b.querySelector('.num').textContent = type + '-' + pad(n);
-      b.querySelector('.val').textContent = type === 'B' ? '-5 %' : '99,99 €';
+      b.querySelector('.val').textContent = type === 'B' ? '-5 %' : 'OFFERTE';
       b.querySelector('.lib').textContent = type === 'B' ? 'Bon de réduction' : 'Doudoune Calvin Klein';
-      b.querySelector('.cond').textContent = type === 'B' ? '5 % de réduction sur les articles du passage en caisse.' : 'Une doudoune Calvin Klein [modèle] à 99,99 € au lieu de 199,99 €, selon stock.';
+      b.querySelector('.cond').textContent = type === 'B' ? '5 % de réduction sur les articles du passage en caisse.' : 'Une doudoune Calvin Klein [modèle] offerte, valeur 199,99 €, selon stock.';
       page.appendChild(b);
     }
   }
