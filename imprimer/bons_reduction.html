@@ -54,10 +54,10 @@
   <b>Bons de la roulette</b>
   <label>Type <select id="type"><option value="B">-5 % (B-001…)</option><option value="D">Doudoune 99,99 € (D-001…)</option></select></label>
   <label>De n° <input id="de" type="number" min="1" max="999" value="1"></label>
-  <label>à <input id="a" type="number" min="1" max="999" value="160"></label>
+  <label>à <input id="a" type="number" min="1" max="999" value="40"></label>
   <button id="generer">Mettre à jour</button>
   <button class="imprimer" onclick="window.print()">Imprimer</button>
-  <span class="aide">Quand la tablette affiche un gain, remettez au client le bon du même numéro (B pour -5 %, D pour la doudoune), après avoir noté le numéro de joueur et la date limite affichés à l'écran. Prévoyez environ 1 bon B pour 4 parties et 1 bon D pour 12 parties (par défaut : 160 bons B, 60 bons D).</span>
+  <span class="aide">Quand la tablette affiche un gain, remettez au client le bon du même numéro (B pour -5 %, D pour la doudoune), après avoir noté le numéro de joueur et la date limite affichés à l'écran. Avec les chances du jeu, comptez environ 1 bon B pour 19 parties et 1 bon D pour 88 parties (par défaut : 40 bons B, 10 bons D).</span>
 </div>
 <div id="pages"></div>
 
@@ -80,7 +80,7 @@
   function generer() {
     var type = document.getElementById('type').value;
     var de = Math.max(1, Math.min(999, parseInt(document.getElementById('de').value, 10) || 1));
-    var a = Math.max(de, Math.min(999, parseInt(document.getElementById('a').value, 10) || 160));
+    var a = Math.max(de, Math.min(999, parseInt(document.getElementById('a').value, 10) || 40));
     var cible = document.getElementById('pages');
     var modele = document.getElementById('modele');
     cible.innerHTML = '';
@@ -102,7 +102,7 @@
   }
   document.getElementById('generer').addEventListener('click', generer);
   document.getElementById('type').addEventListener('change', function () {
-    document.getElementById('a').value = this.value === 'B' ? 160 : 60;
+    document.getElementById('a').value = this.value === 'B' ? 40 : 10;
     generer();
   });
   generer();

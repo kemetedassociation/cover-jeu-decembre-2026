@@ -257,7 +257,7 @@
     <section class="panneau">
       <div class="lot titre">Tentez la doudoune <span>Calvin Klein à 99,99 €</span></div>
       <div class="sous">Au lieu de 199,99 €. Ou un bon de -5 %. Et le 13 décembre, une doudoune offerte par tirage au sort.</div>
-      <div class="chances"><span class="r">1 chance sur 12 : doudoune à 99,99 €</span><span>3 chances sur 12 : -5 %</span></div>
+      <div class="chances"><span class="r">1 chance sur 88 : doudoune à 99,99 €</span><span>4 chances sur 75 : -5 %</span></div>
 
       <div class="saisie">
         <div class="tel-label">Votre numéro de téléphone</div>
@@ -413,6 +413,9 @@
   // Cases de la roue, dans le sens des aiguilles d'une montre en partant du haut
   var MOINS5 = [0, 4, 8];                          // 3 cases « -5 % »
   var DOUDOUNE = [6];                              // 1 case « doudoune à 99,99 € »
+  // Chances réelles (identiques au site) : 1 sur 88 pour la doudoune, 4 sur 75 pour le -5 %.
+  // On tire un entier dans [0, 6600) : 75 numéros donnent la doudoune, 352 le -5 %. Les cases ne sont que le dessin.
+  var TIRAGE_SUR = 6600, NUM_DOUDOUNE = 75, NUM_MOINS5 = 352;
   var DEBUT = new Date(2026, 11, 5, 0, 0, 0);      // samedi 5 décembre 2026, 0 h
   var FIN = new Date(2026, 11, 12, 23, 59, 59);    // samedi 12 décembre 2026, 23 h 59
   var TIRAGE = new Date(2026, 11, 13, 0, 0, 0);    // dimanche 13 décembre 2026
@@ -434,6 +437,14 @@
     if (MOINS5.indexOf(i) !== -1) return RES_MOINS5;
     if (DOUDOUNE.indexOf(i) !== -1) return RES_DOUDOUNE;
     return RES_PERDU;
+  }
+  // Résultat selon les chances réelles, puis une case de la roue qui porte ce résultat (pour l'animation).
+  function tirerTour() {
+    var r = tirerEntier(TIRAGE_SUR);
+    var res = r < NUM_DOUDOUNE ? RES_DOUDOUNE : r < NUM_DOUDOUNE + NUM_MOINS5 ? RES_MOINS5 : RES_PERDU;
+    var cases = [];
+    for (var i = 0; i < NB_CASES; i++) if (resultatCase(i) === res) cases.push(i);
+    return { index: cases[tirerEntier(cases.length)], res: res };
   }
 
   /* ---------- Stockage ---------- */
@@ -690,8 +701,9 @@
   /* ---------- Partie ---------- */
   function jouer(participant, tour) {
     // Le résultat est tiré avant l'animation.
-    var index = tirerEntier(NB_CASES);
-    var res = resultatCase(index);
+    var t = tirerTour();
+    var index = t.index;
+    var res = t.res;
     var maintenant = new Date();
     var partie = {
       n: modeTest ? 0 : etat.prochainN,
@@ -966,7 +978,7 @@
   function simuler(n) {
     var m = 0, d = 0;
     for (var i = 0; i < n; i++) {
-      var r = resultatCase(tirerEntier(NB_CASES));
+      var r = tirerTour().res;
       if (r === RES_MOINS5) m++; else if (r === RES_DOUDOUNE) d++;
     }
     return { moins5: m / n, doudoune: d / n };
@@ -974,10 +986,10 @@
   document.getElementById('v-btn-simu').addEventListener('click', function () {
     var el = document.getElementById('v-retour-simu');
     var s = simuler(100000);
-    var ok = Math.abs(s.moins5 - 0.25) <= 0.01 && Math.abs(s.doudoune - 1 / 12) <= 0.01;
+    var ok = Math.abs(s.moins5 - 4 / 75) <= 0.003 && Math.abs(s.doudoune - 1 / 88) <= 0.0015;
     var pc = function (x) { return (x * 100).toFixed(2).replace('.', ',') + ' %'; };
     el.className = 'retour ' + (ok ? 'ok' : 'ko');
-    el.textContent = '100 000 tirages : -5 % ' + pc(s.moins5) + ' (attendu 25 %), doudoune ' + pc(s.doudoune) + ' (attendu 8,33 %) : ' + (ok ? 'conforme' : 'NON CONFORME') + '.';
+    el.textContent = '100 000 tirages : -5 % ' + pc(s.moins5) + ' (attendu 5,33 %), doudoune ' + pc(s.doudoune) + ' (attendu 1,14 %) : ' + (ok ? 'conforme' : 'NON CONFORME') + '.';
   });
 
   function champCsv(v) {
@@ -1080,7 +1092,7 @@
   setInterval(majBandeau, 30000);
 
   // Accès pour les tests automatiques
-  window.__roulette = { tirerEntier: tirerEntier, resultatCase: resultatCase, simuler: simuler, rotationPour: rotationPour, caseSousPointeur: caseSousPointeur, NB_CASES: NB_CASES };
+  window.__roulette = { tirerEntier: tirerEntier, resultatCase: resultatCase, tirerTour: tirerTour, simuler: simuler, rotationPour: rotationPour, caseSousPointeur: caseSousPointeur, NB_CASES: NB_CASES };
 })();
 </script>
 </body>
