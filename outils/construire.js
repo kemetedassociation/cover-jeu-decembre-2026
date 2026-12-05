@@ -114,6 +114,7 @@ function html() {
 }
 
 /* ---------- QR code ---------- */
+const URL_JEU = 'https://cover-besancon.vercel.app/jeu-concours';
 async function qr() {
   const opts = { errorCorrectionLevel: 'M', margin: 2, color: { dark: '#111111', light: '#FFFFFF' } };
   const svg = await QRCode.toString(URL_REGLEMENT, { ...opts, type: 'svg' });
@@ -121,7 +122,13 @@ async function qr() {
   await QRCode.toFile(path.join(BUREAU, 'qr_reglement.png'), URL_REGLEMENT, { ...opts, width: 1200 });
   // QR intégré dans l'affiche et le chevalet
   const af = path.join(RACINE, 'imprimer', 'affiche_chevalet.html');
-  const contenu = fs.readFileSync(af, 'utf8').replace(/<div class="qr">[\s\S]*?<\/div>/g, `<div class="qr">${svg.replace(/<\?xml[^>]*>/, '')}</div>`);
+  // QR « Jouer » : la page du jeu sur le site (le QR du règlement, lui, ne change jamais).
+  const svgJeu = await QRCode.toString(URL_JEU, { ...opts, type: 'svg' });
+  fs.writeFileSync(path.join(BUREAU, 'qr_jouer.svg'), svgJeu);
+  await QRCode.toFile(path.join(BUREAU, 'qr_jouer.png'), URL_JEU, { ...opts, width: 1200 });
+  const contenu = fs.readFileSync(af, 'utf8')
+    .replace(/<div class="qr">[\s\S]*?<\/div>/g, `<div class="qr">${svg.replace(/<\?xml[^>]*>/, '')}</div>`)
+    .replace(/<div class="qr qr-jeu">[\s\S]*?<\/div>/g, `<div class="qr qr-jeu">${svgJeu.replace(/<\?xml[^>]*>/, '')}</div>`);
   fs.writeFileSync(af, contenu);
 }
 
