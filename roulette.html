@@ -413,9 +413,9 @@
   // Cases de la roue, dans le sens des aiguilles d'une montre en partant du haut
   var MOINS5 = [0, 4, 8];                          // 3 cases « -5 % »
   var DOUDOUNE = [6];                              // 1 case « doudoune offerte »
-  // Chances réelles (identiques au site) : 1 sur 88 pour la doudoune, 4 sur 75 pour le -5 %.
-  // On tire un entier dans [0, 6600) : 75 numéros donnent la doudoune, 352 le -5 %. Les cases ne sont que le dessin.
-  var TIRAGE_SUR = 6600, NUM_DOUDOUNE = 75, NUM_MOINS5 = 352;
+  // Chances réelles (identiques au site) : 1 sur 10 000 pour la doudoune, 4 sur 75 pour le -5 %.
+  // On tire un entier dans [0, 30000) : 3 numéros donnent la doudoune, 1600 le -5 %. Les cases ne sont que le dessin.
+  var TIRAGE_SUR = 30000, NUM_DOUDOUNE = 3, NUM_MOINS5 = 1600;
   var DEBUT = new Date(2026, 11, 5, 0, 0, 0);      // samedi 5 décembre 2026, 0 h
   var FIN = new Date(2026, 11, 12, 23, 59, 59);    // samedi 12 décembre 2026, 23 h 59
   var TIRAGE = new Date(2026, 11, 13, 0, 0, 0);    // dimanche 13 décembre 2026
@@ -986,10 +986,10 @@
   document.getElementById('v-btn-simu').addEventListener('click', function () {
     var el = document.getElementById('v-retour-simu');
     var s = simuler(100000);
-    var ok = Math.abs(s.moins5 - 4 / 75) <= 0.003 && Math.abs(s.doudoune - 1 / 88) <= 0.0015;
+    var ok = Math.abs(s.moins5 - 4 / 75) <= 0.003 && Math.abs(s.doudoune - 1 / 10000) <= 0.0003;
     var pc = function (x) { return (x * 100).toFixed(2).replace('.', ',') + ' %'; };
     el.className = 'retour ' + (ok ? 'ok' : 'ko');
-    el.textContent = '100 000 tirages : -5 % ' + pc(s.moins5) + ' (attendu 5,33 %), doudoune ' + pc(s.doudoune) + ' (attendu 1,14 %) : ' + (ok ? 'conforme' : 'NON CONFORME') + '.';
+    el.textContent = '100 000 tirages : -5 % ' + pc(s.moins5) + ' (attendu 5,33 %), doudoune ' + pc(s.doudoune) + ' (attendu 0,01 %) : ' + (ok ? 'conforme' : 'NON CONFORME') + '.';
   });
 
   function champCsv(v) {

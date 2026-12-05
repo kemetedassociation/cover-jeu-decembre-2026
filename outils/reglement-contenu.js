@@ -8,7 +8,7 @@ const ADRESSE = '6 b rue Pasteur, Passages Pasteur, 25000 Besançon';
 
 module.exports = {
   titre: 'Règlement du jeu « La roulette COVER »',
-  sousTitre: 'Jeu gratuit et sans obligation d\'achat, du samedi 5 au samedi 12 décembre 2026',
+  sousTitre: 'Jeu sans obligation d\'achat, du samedi 5 au samedi 12 décembre 2026',
   avertissement: [
     'À faire relire avant le samedi 5 décembre 2026.',
     'Ce règlement est une base de travail, pas un avis juridique : faites-le relire par un professionnel (avocat, commissaire de justice ou votre expert-comptable) et complétez toutes les mentions entre crochets. Supprimez cet encadré avant impression.',
@@ -23,18 +23,22 @@ module.exports = {
       'Le tirage au sort du grand lot a lieu le dimanche 13 décembre 2026, dans les conditions de l\'article 8.',
     ] },
     { titre: 'Article 3. Conditions de participation', lignes: [
-      'Le jeu est gratuit et sans obligation d\'achat. Il est ouvert à toute personne physique majeure (18 ans ou plus à la date de participation), à l\'exception des salariés, stagiaires et dirigeants de COVER ainsi que des membres de leur foyer.',
+      'Le jeu est sans obligation d\'achat : on peut y jouer avec un ticket de caisse COVER ou, sans rien acheter, avec un code défi obtenu en relevant le défi photo de l\'article 6. Il est ouvert à toute personne physique majeure (18 ans ou plus à la date de participation), à l\'exception des salariés, stagiaires et dirigeants de COVER ainsi que des membres de leur foyer.',
       'Chaque personne participe avec un seul numéro de téléphone, qui lui est propre. Un numéro de téléphone correspond à un seul joueur. COVER peut demander une pièce d\'identité pour vérifier l\'âge et l\'identité d\'un participant, notamment au moment de la remise d\'un lot.',
       'Participer implique d\'accepter le présent règlement sans réserve.',
     ] },
     { titre: 'Article 4. Inscription et déroulement du jeu', lignes: [
-      '**Inscription.** Le participant s\'inscrit sur la page du jeu, depuis son téléphone, son ordinateur ou la tablette de la boutique. Il indique obligatoirement son numéro de téléphone (10 chiffres) et, s\'il le souhaite, son prénom, son nom et son e-mail. Il coche la case obligatoire « J\'ai 18 ans ou plus et j\'accepte le règlement du jeu ». Un numéro de joueur (001, 002, etc.) lui est alors attribué et s\'affiche à l\'écran.',
-      '**Roulette.** Une fois inscrit, le participant joue une fois à la roulette. Un numéro de téléphone ne permet qu\'un seul tour pour toute la durée du jeu, que ce soit sur le site ou sur la tablette, sauf tour bonus prévu à l\'article 6. Pour éviter les abus, le nombre de parties depuis une même connexion internet est limité.',
+      '**Inscription.** Le participant s\'inscrit sur la page du jeu, depuis son téléphone, son ordinateur ou la tablette de la boutique. Il indique obligatoirement son numéro de téléphone (10 chiffres) et, s\'il le souhaite, son prénom, son nom et son e-mail. Il indique aussi obligatoirement un justificatif de participation (voir ci-dessous) et coche la case obligatoire « J\'ai 18 ans ou plus et j\'accepte le règlement du jeu ». Un numéro de joueur (001, 002, etc.) lui est alors attribué et s\'affiche à l\'écran.',
+      '**Justificatif de participation.** Chaque tour de roulette demande l\'un des deux justificatifs suivants, utilisable une seule fois :',
+      '- le numéro d\'un ticket de caisse de la boutique COVER des Passages Pasteur émis pendant la durée du jeu (tickets numérotés à partir du n° 20939) ; un ticket ne permet qu\'un seul tour, quel que soit le montant de l\'achat ;',
+      '- un code défi (CV- suivi de 6 lettres ou chiffres), remis gratuitement par COVER au participant qui a relevé le défi photo (article 6), valable jusqu\'au samedi 12 décembre 2026 inclus.',
+      'Un justificatif déjà utilisé, inexistant ou hors de la plage de numéros prévue est refusé. COVER peut annuler un gain obtenu avec un numéro de ticket qui ne correspond pas à un achat réel.',
+      '**Roulette.** Un numéro de téléphone permet un premier tour pour toute la durée du jeu, puis un second tour une fois le défi photo validé (article 6), soit 2 tours au maximum, chacun avec son propre justificatif. Pour éviter les abus, le nombre de parties depuis une même connexion internet est limité.',
       '**Tirage du résultat.** À chaque tour, le résultat est tiré au hasard par le serveur du jeu avant l\'animation, selon des probabilités fixées par COVER avant le début du jeu, identiques pour tous les participants, pour tous les tours et pendant toute la durée du jeu. La roue affiche 12 cases (une case « Doudoune offerte », trois cases « -5 % » et huit cases « Dommage ») : ce dessin est décoratif et ne représente pas les chances de gain. La roue s\'arrête sur une case qui porte le résultat tiré. [À vérifier avec votre conseil : les probabilités sont conservées par COVER et communiquées à l\'autorité compétente sur demande.]',
       'La roulette est indépendante du tirage au sort de l\'article 8 : gagner ou perdre à la roulette ne change rien aux chances de gagner le grand lot.',
     ] },
     { titre: 'Article 5. Lots de la roulette', lignes: [
-      'Chaque case gagnante donne droit à un bon portant un code unique, qui s\'affiche à l\'écran avec la date limite et est enregistré par COVER avec le numéro de joueur : EB-001, EB-002, etc. pour le bon de 5 %, ED-001, ED-002, etc. pour la doudoune offerte. Le participant conserve ce code (par exemple par une capture d\'écran). Pour en profiter, il se présente à la boutique COVER des Passages Pasteur avec le code et le téléphone dont le numéro a servi à jouer : le vendeur vérifie le code dans le registre du jeu et peut appeler ce numéro pour s\'assurer qu\'il appartient bien au participant. Si le gain a lieu sur la tablette, le vendeur peut aussi remettre un bon papier portant ce code.',
+      'Chaque case gagnante donne droit à un bon portant un code unique, qui s\'affiche à l\'écran avec la date limite et est enregistré par COVER avec le numéro de joueur : EB-001, EB-002, etc. pour le bon de 5 %, ED-001, ED-002, etc. pour la doudoune offerte. Le participant conserve ce code (par exemple par une capture d\'écran). Pour en profiter, il se présente à la boutique COVER des Passages Pasteur avec le code et le téléphone dont le numéro a servi à jouer : le vendeur vérifie le code dans le registre du jeu et peut appeler ce numéro pour s\'assurer qu\'il appartient bien au participant. Si le gain a lieu sur la tablette, le vendeur peut aussi remettre un bon papier portant ce code. Si le tour a été joué avec un ticket de caisse, le lot n\'est remis que sur présentation de ce ticket.',
       '**Bon de 5 %** : 5 % de réduction sur les articles d\'un passage en caisse.',
       '**Doudoune offerte** : une doudoune Calvin Klein [modèle(s) concerné(s)], d\'une valeur commerciale de 199,99 € TTC (prix de vente pratiqué en boutique), remise gratuitement au gagnant, sans obligation d\'achat. Une seule doudoune par bon et une seule doudoune gagnée à la roulette par personne, taille selon le stock disponible. [Nombre maximal de doudounes à gagner à la roulette pour tout le jeu : X. Une fois ce nombre atteint, la case doudoune s\'affiche « épuisée » et la roue ne peut plus s\'y arrêter.] La doudoune ne peut être ni échangée, ni reprise, ni convertie en argent.',
       'Pour les deux bons :',
@@ -44,13 +48,13 @@ module.exports = {
       '- ni échangeable contre de l\'argent, ni rendu en monnaie, ni prolongé, ni remplacé s\'il n\'a pas été utilisé à temps ;',
       '- [exclusions éventuelles à préciser pour le bon de 5 %, par exemple cartes cadeaux ou articles déjà remisés].',
     ] },
-    { titre: 'Article 6. Défi photo : tour bonus et inscription au tirage', lignes: [
+    { titre: 'Article 6. Défi photo : code défi, tour bonus et inscription au tirage', lignes: [
       'Pendant la durée du jeu, le participant peut relever le défi photo :',
       `- s'abonner au compte Instagram ${INSTAGRAM} ;`,
       '- se prendre en photo dans la boutique COVER en portant un article de la boutique (un article essayé sur place suffit, aucun achat n\'est nécessaire) ;',
       '- publier cette photo en story ou en publication Instagram, ou sur TikTok, avec le mot-dièse #coverbesancon.',
-      'Le participant montre son abonnement et sa publication en boutique. Le vendeur les vérifie sur le téléphone du participant, puis valide le défi dans le registre du jeu, à partir du numéro de joueur ou du numéro de téléphone. Il n\'est pas demandé de mentionner ou d\'identifier d\'autres personnes.',
-      'Le défi validé donne droit, une seule fois par participant, à un tour de roulette supplémentaire (soit 2 tours au maximum au total) et à l\'inscription au tirage au sort du grand lot (article 8), avec une seule chance par participant.',
+      'Le participant envoie ensuite un message privé au compte Instagram @cover_besancon avec le lien ou une capture de sa publication, ou la montre en boutique sur son téléphone. COVER vérifie l\'abonnement et la publication, puis lui remet un code défi personnel, à usage unique (un seul code par personne). Il n\'est pas demandé de mentionner ou d\'identifier d\'autres personnes. COVER s\'efforce de répondre aux messages dans un délai raisonnable pendant la durée du jeu ; un code demandé trop tard pour être utilisé avant la fin du jeu ne peut pas être prolongé.',
+      'Le code défi s\'utilise sur la page du jeu à la place d\'un ticket de caisse. Il donne droit à un tour de roulette et valide le défi : le participant est inscrit au tirage au sort du grand lot (article 8), avec une seule chance par participant, et peut jouer un second tour avec un autre justificatif (soit 2 tours au maximum au total).',
       'Le participant publie sur son propre compte et reste seul responsable de sa publication. Si d\'autres personnes apparaissent sur la photo, il doit avoir leur accord. COVER ne réutilise pas la photo sans l\'accord écrit du participant.',
     ] },
     { titre: 'Article 7. Grand lot', lignes: [
