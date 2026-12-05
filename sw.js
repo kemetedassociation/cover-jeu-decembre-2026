@@ -1,29 +1,12 @@
-// Cache de la roulette pour qu'elle fonctionne sans réseau en boutique.
-// Changer VERSION à chaque mise à jour de roulette.html.
-const VERSION = 'roulette-v5';
-const FICHIERS = ['roulette.html', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
-
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
-});
-
+// La roulette hors ligne est fermée (5/12/2026) : ce service worker efface son
+// cache, se désinscrit et renvoie les pages ouvertes vers le jeu du site.
+self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((cles) => Promise.all(cles.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
-    .then(() => self.clients.claim()));
-});
-
-// Réseau d'abord (pour recevoir les mises à jour), cache si pas de réseau.
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    fetch(e.request)
-      .then((r) => {
-        if (r.ok && new URL(e.request.url).origin === location.origin) {
-          const copie = r.clone();
-          caches.open(VERSION).then((c) => c.put(e.request, copie));
-        }
-        return r;
-      })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }))
+  e.waitUntil(
+    caches.keys()
+      .then((cles) => Promise.all(cles.map((k) => caches.delete(k))))
+      .then(() => self.registration.unregister())
+      .then(() => self.clients.matchAll({ type: 'window' }))
+      .then((fenetres) => fenetres.forEach((f) => f.navigate('https://cover-besancon.vercel.app/jeu-concours').catch(() => {})))
   );
 });
